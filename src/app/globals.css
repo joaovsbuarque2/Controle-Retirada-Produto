@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ajinomoto-50: #fef2f2;
+  --color-ajinomoto-100: #fee2e2;
+  --color-ajinomoto-200: #fecaca;
+  --color-ajinomoto-300: #f87171;
+  --color-ajinomoto-400: #ef4444;
+  --color-ajinomoto-500: #dc2626;
+  --color-ajinomoto-600: #b91c1c;
+  --color-ajinomoto-700: #991b1b;
+  --color-ajinomoto-800: #7f1d1d;
+  --color-ajinomoto-900: #450a0a;
+
+  --color-salmon-50: #fff5f2;
+  --color-salmon-100: #ffe8df;
+  --color-salmon-200: #ffd0c0;
+  --color-salmon-300: #ffb09a;
+  --color-salmon-400: #ff8a6e;
+  --color-salmon-500: #ff6b4a;
+  --color-salmon-600: #ed4c2a;
+  --color-salmon-700: #c83b1e;
+  --color-salmon-800: #a3331e;
+  --color-salmon-900: #842f1d;
+
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8f9fa;
+  --color-surface-tertiary: #f1f3f5;
+  --color-border: #e9ecef;
+  --color-border-light: #f1f3f5;
+  --color-text-primary: #212529;
+  --color-text-secondary: #495057;
+  --color-text-tertiary: #868e96;
+
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.03);
+  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.04);
+  --shadow-elevated: 0 8px 24px 0 rgb(0 0 0 / 0.08);
+  --shadow-modal: 0 20px 60px 0 rgb(0 0 0 / 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --color-surface: #0a0a0b;
+  --color-surface-secondary: #141416;
+  --color-surface-tertiary: #1c1c1f;
+  --color-border: #27272a;
+  --color-border-light: #1c1c1f;
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary: #71717a;
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.4), 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  --shadow-elevated: 0 8px 24px 0 rgb(0 0 0 / 0.5);
+  --shadow-modal: 0 20px 60px 0 rgb(0 0 0 / 0.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-ajinomoto-100);
+  color: var(--color-ajinomoto-900);
+}
+
+.dark ::selection {
+  background-color: var(--color-ajinomoto-800);
+  color: var(--color-ajinomoto-50);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
 }
